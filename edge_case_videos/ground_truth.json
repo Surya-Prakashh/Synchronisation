@@ -1,0 +1,1081 @@
+{
+  "input_camera_b": "flipped_video.mp4",
+  "camera_a_modified": false,
+  "description": "22 edge-case MP4 videos generated exclusively from Camera B.",
+  "scenario_count": 22,
+  "cases": [
+    {
+      "case": 1,
+      "name": "fixed_timing_offset",
+      "file": "01_fixed_timing_offset.mp4",
+      "description": "Camera B starts later than the reference timeline.",
+      "fps_written": 30.322,
+      "frame_count": 449,
+      "duration_seconds_approx": 14.807730360794142,
+      "parameters": {
+        "removed_initial_frames": 12,
+        "nominal_offset_seconds": 0.3957522590858123
+      },
+      "visible_event_annotations": [
+        {
+          "output_frame_index": 0,
+          "label": "START OFFSET: first 12 source frames removed"
+        }
+      ],
+      "annotation_note": "Case title is burned into every frame; event labels appear near injected locations."
+    },
+    {
+      "case": 2,
+      "name": "random_start_time_difference",
+      "file": "02_random_start_time_difference.mp4",
+      "description": "Camera B has a randomly selected start-time trim.",
+      "fps_written": 30.322,
+      "frame_count": 440,
+      "duration_seconds_approx": 14.510916166479785,
+      "parameters": {
+        "random_seed": 42,
+        "removed_initial_frames": 21,
+        "nominal_offset_seconds": 0.6925664534001715
+      },
+      "visible_event_annotations": [
+        {
+          "output_frame_index": 0,
+          "label": "RANDOM START OFFSET: 21 frames removed"
+        }
+      ],
+      "annotation_note": "Case title is burned into every frame; event labels appear near injected locations."
+    },
+    {
+      "case": 3,
+      "name": "clock_drift",
+      "file": "03_clock_drift.mp4",
+      "description": "Camera B frame selection gradually runs at a different clock rate.",
+      "fps_written": 30.322,
+      "frame_count": 461,
+      "duration_seconds_approx": 15.203482619879956,
+      "parameters": {
+        "drift_ppm": 10000,
+        "clock_rate_factor": 1.01,
+        "note": "Simulated by frame resampling; output MP4 is CFR."
+      },
+      "visible_event_annotations": [
+        {
+          "output_frame_index": 0,
+          "label": "CLOCK DRIFT INJECTED: 10000 ppm"
+        },
+        {
+          "output_frame_index": 460,
+          "label": "DRIFT ACCUMULATES TOWARD END"
+        }
+      ],
+      "annotation_note": "Case title is burned into every frame; event labels appear near injected locations."
+    },
+    {
+      "case": 4,
+      "name": "frame_rate_variation",
+      "file": "04_frame_rate_variation.mp4",
+      "description": "Unstable cadence represented by periodic frame skips and repeats.",
+      "fps_written": 30.322,
+      "frame_count": 462,
+      "duration_seconds_approx": 15.236461974803774,
+      "parameters": {
+        "skipped_source_indices": [
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          95,
+          96,
+          97,
+          98,
+          99,
+          100,
+          101,
+          102,
+          103,
+          152,
+          153,
+          154,
+          155,
+          156,
+          157,
+          158,
+          159,
+          208,
+          209,
+          210,
+          211,
+          212,
+          213,
+          214,
+          215,
+          216,
+          265,
+          266,
+          267,
+          268,
+          269,
+          270,
+          271,
+          272,
+          273,
+          321,
+          322,
+          323,
+          324,
+          325,
+          326,
+          327,
+          328,
+          329,
+          378,
+          379,
+          380,
+          381,
+          382,
+          383,
+          384,
+          385,
+          386,
+          434,
+          435,
+          436,
+          437,
+          438,
+          439,
+          440,
+          441,
+          442
+        ],
+        "repeated_source_indices": [
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          67,
+          68,
+          69,
+          70,
+          71,
+          72,
+          73,
+          74,
+          75,
+          123,
+          124,
+          125,
+          126,
+          127,
+          128,
+          129,
+          130,
+          131,
+          180,
+          181,
+          182,
+          183,
+          184,
+          185,
+          186,
+          187,
+          188,
+          236,
+          237,
+          238,
+          239,
+          240,
+          241,
+          242,
+          243,
+          244,
+          293,
+          294,
+          295,
+          296,
+          297,
+          298,
+          299,
+          300,
+          301,
+          349,
+          350,
+          351,
+          352,
+          353,
+          354,
+          355,
+          356,
+          357,
+          406,
+          407,
+          408,
+          409,
+          410,
+          411,
+          412,
+          413,
+          414
+        ],
+        "note": "Variable cadence is represented in the frame sequence."
+      },
+      "visible_event_annotations": [
+        {
+          "output_frame_index": 38,
+          "label": "FRAME SKIPPED near source frame 38"
+        },
+        {
+          "output_frame_index": 39,
+          "label": "FRAME SKIPPED near source frame 39"
+        },
+        {
+          "output_frame_index": 40,
+          "label": "FRAME SKIPPED near source frame 40"
+        },
+        {
+          "output_frame_index": 41,
+          "label": "FRAME SKIPPED near source frame 41"
+        },
+        {
+          "output_frame_index": 42,
+          "label": "FRAME SKIPPED near source frame 42"
+        },
+        {
+          "output_frame_index": 43,
+          "label": "FRAME SKIPPED near source frame 43"
+        },
+        {
+          "output_frame_index": 44,
+          "label": "FRAME SKIPPED near source frame 44"
+        },
+        {
+          "output_frame_index": 45,
+          "label": "FRAME SKIPPED near source frame 45"
+        },
+        {
+          "output_frame_index": 46,
+          "label": "FRAME SKIPPED near source frame 46"
+        },
+        {
+          "output_frame_index": 95,
+          "label": "FRAME SKIPPED near source frame 95"
+        },
+        {
+          "output_frame_index": 96,
+          "label": "FRAME SKIPPED near source frame 96"
+        },
+        {
+          "output_frame_index": 97,
+          "label": "FRAME SKIPPED near source frame 97"
+        },
+        {
+          "output_frame_index": 10,
+          "label": "FRAME REPEATED from source frame 10"
+        },
+        {
+          "output_frame_index": 11,
+          "label": "FRAME REPEATED from source frame 11"
+        },
+        {
+          "output_frame_index": 12,
+          "label": "FRAME REPEATED from source frame 12"
+        },
+        {
+          "output_frame_index": 13,
+          "label": "FRAME REPEATED from source frame 13"
+        },
+        {
+          "output_frame_index": 14,
+          "label": "FRAME REPEATED from source frame 14"
+        },
+        {
+          "output_frame_index": 15,
+          "label": "FRAME REPEATED from source frame 15"
+        },
+        {
+          "output_frame_index": 16,
+          "label": "FRAME REPEATED from source frame 16"
+        },
+        {
+          "output_frame_index": 17,
+          "label": "FRAME REPEATED from source frame 17"
+        },
+        {
+          "output_frame_index": 18,
+          "label": "FRAME REPEATED from source frame 18"
+        },
+        {
+          "output_frame_index": 67,
+          "label": "FRAME REPEATED from source frame 67"
+        },
+        {
+          "output_frame_index": 68,
+          "label": "FRAME REPEATED from source frame 68"
+        },
+        {
+          "output_frame_index": 69,
+          "label": "FRAME REPEATED from source frame 69"
+        }
+      ],
+      "annotation_note": "Case title is burned into every frame; event labels appear near injected locations."
+    },
+    {
+      "case": 5,
+      "name": "dropped_frames",
+      "file": "05_dropped_frames.mp4",
+      "description": "Selected Camera B frames are removed.",
+      "fps_written": 30.322,
+      "frame_count": 446,
+      "duration_seconds_approx": 14.70879229602269,
+      "parameters": {
+        "dropped_source_frame_indices": [
+          12,
+          44,
+          52,
+          57,
+          71,
+          114,
+          125,
+          140,
+          216,
+          279,
+          302,
+          346,
+          377,
+          379,
+          456
+        ]
+      },
+      "visible_event_annotations": [
+        {
+          "output_frame_index": 11,
+          "label": "DROPPED SOURCE FRAME: #12"
+        },
+        {
+          "output_frame_index": 42,
+          "label": "DROPPED SOURCE FRAME: #44"
+        },
+        {
+          "output_frame_index": 49,
+          "label": "DROPPED SOURCE FRAME: #52"
+        },
+        {
+          "output_frame_index": 53,
+          "label": "DROPPED SOURCE FRAME: #57"
+        },
+        {
+          "output_frame_index": 66,
+          "label": "DROPPED SOURCE FRAME: #71"
+        },
+        {
+          "output_frame_index": 108,
+          "label": "DROPPED SOURCE FRAME: #114"
+        },
+        {
+          "output_frame_index": 118,
+          "label": "DROPPED SOURCE FRAME: #125"
+        },
+        {
+          "output_frame_index": 132,
+          "label": "DROPPED SOURCE FRAME: #140"
+        },
+        {
+          "output_frame_index": 207,
+          "label": "DROPPED SOURCE FRAME: #216"
+        },
+        {
+          "output_frame_index": 269,
+          "label": "DROPPED SOURCE FRAME: #279"
+        },
+        {
+          "output_frame_index": 291,
+          "label": "DROPPED SOURCE FRAME: #302"
+        },
+        {
+          "output_frame_index": 334,
+          "label": "DROPPED SOURCE FRAME: #346"
+        },
+        {
+          "output_frame_index": 364,
+          "label": "DROPPED SOURCE FRAME: #377"
+        },
+        {
+          "output_frame_index": 365,
+          "label": "DROPPED SOURCE FRAME: #379"
+        },
+        {
+          "output_frame_index": 441,
+          "label": "DROPPED SOURCE FRAME: #456"
+        }
+      ],
+      "annotation_note": "Case title is burned into every frame; event labels appear near injected locations."
+    },
+    {
+      "case": 6,
+      "name": "duplicated_frames",
+      "file": "06_duplicated_frames.mp4",
+      "description": "Selected Camera B frames are duplicated.",
+      "fps_written": 30.322,
+      "frame_count": 471,
+      "duration_seconds_approx": 15.533276169118132,
+      "parameters": {
+        "duplicated_after_source_indices": [
+          5,
+          51,
+          97,
+          143,
+          189,
+          235,
+          281,
+          327,
+          373,
+          419
+        ]
+      },
+      "visible_event_annotations": [
+        {
+          "output_frame_index": 5,
+          "label": "DUPLICATED FRAME: source frame #5"
+        },
+        {
+          "output_frame_index": 52,
+          "label": "DUPLICATED FRAME: source frame #51"
+        },
+        {
+          "output_frame_index": 99,
+          "label": "DUPLICATED FRAME: source frame #97"
+        },
+        {
+          "output_frame_index": 146,
+          "label": "DUPLICATED FRAME: source frame #143"
+        },
+        {
+          "output_frame_index": 193,
+          "label": "DUPLICATED FRAME: source frame #189"
+        },
+        {
+          "output_frame_index": 240,
+          "label": "DUPLICATED FRAME: source frame #235"
+        },
+        {
+          "output_frame_index": 287,
+          "label": "DUPLICATED FRAME: source frame #281"
+        },
+        {
+          "output_frame_index": 334,
+          "label": "DUPLICATED FRAME: source frame #327"
+        },
+        {
+          "output_frame_index": 381,
+          "label": "DUPLICATED FRAME: source frame #373"
+        },
+        {
+          "output_frame_index": 428,
+          "label": "DUPLICATED FRAME: source frame #419"
+        }
+      ],
+      "annotation_note": "Case title is burned into every frame; event labels appear near injected locations."
+    },
+    {
+      "case": 7,
+      "name": "out_of_order_frames",
+      "file": "07_out_of_order_frames.mp4",
+      "description": "Neighboring frame pairs are swapped.",
+      "fps_written": 30.322,
+      "frame_count": 461,
+      "duration_seconds_approx": 15.203482619879956,
+      "parameters": {
+        "swapped_frame_pairs": [
+          [
+            3,
+            4
+          ],
+          [
+            60,
+            61
+          ],
+          [
+            117,
+            118
+          ],
+          [
+            174,
+            175
+          ],
+          [
+            231,
+            232
+          ],
+          [
+            288,
+            289
+          ],
+          [
+            345,
+            346
+          ],
+          [
+            402,
+            403
+          ],
+          [
+            459,
+            460
+          ]
+        ]
+      },
+      "visible_event_annotations": [
+        {
+          "output_frame_index": 3,
+          "label": "OUT OF ORDER: frames 3 and 4 swapped"
+        },
+        {
+          "output_frame_index": 60,
+          "label": "OUT OF ORDER: frames 60 and 61 swapped"
+        },
+        {
+          "output_frame_index": 117,
+          "label": "OUT OF ORDER: frames 117 and 118 swapped"
+        },
+        {
+          "output_frame_index": 174,
+          "label": "OUT OF ORDER: frames 174 and 175 swapped"
+        },
+        {
+          "output_frame_index": 231,
+          "label": "OUT OF ORDER: frames 231 and 232 swapped"
+        },
+        {
+          "output_frame_index": 288,
+          "label": "OUT OF ORDER: frames 288 and 289 swapped"
+        },
+        {
+          "output_frame_index": 345,
+          "label": "OUT OF ORDER: frames 345 and 346 swapped"
+        },
+        {
+          "output_frame_index": 402,
+          "label": "OUT OF ORDER: frames 402 and 403 swapped"
+        },
+        {
+          "output_frame_index": 459,
+          "label": "OUT OF ORDER: frames 459 and 460 swapped"
+        }
+      ],
+      "annotation_note": "Case title is burned into every frame; event labels appear near injected locations."
+    },
+    {
+      "case": 8,
+      "name": "missing_timestamp",
+      "file": "08_missing_timestamp.mp4",
+      "description": "A frame/time sample is absent, creating a temporal gap symptom.",
+      "fps_written": 30.322,
+      "frame_count": 460,
+      "duration_seconds_approx": 15.170503264956137,
+      "parameters": {
+        "missing_source_frame_index": 153,
+        "note": "Actual MP4 PTS are not rewritten by OpenCV."
+      },
+      "visible_event_annotations": [
+        {
+          "output_frame_index": 152,
+          "label": "MISSING TIME SAMPLE near source frame #153"
+        }
+      ],
+      "annotation_note": "Case title is burned into every frame; event labels appear near injected locations."
+    },
+    {
+      "case": 9,
+      "name": "timestamp_reset",
+      "file": "09_timestamp_reset.mp4",
+      "description": "Represents a recorder timestamp reset at the midpoint; pixels are retained.",
+      "fps_written": 30.322,
+      "frame_count": 461,
+      "duration_seconds_approx": 15.203482619879956,
+      "parameters": {
+        "simulated_reset_at_frame": 230,
+        "note": "Reset is represented in metadata; MP4 timestamps remain monotonic."
+      },
+      "visible_event_annotations": [
+        {
+          "output_frame_index": 230,
+          "label": "TIMESTAMP RESET SIMULATED HERE"
+        }
+      ],
+      "annotation_note": "Case title is burned into every frame; event labels appear near injected locations."
+    },
+    {
+      "case": 10,
+      "name": "inconsistent_timestamps",
+      "file": "10_inconsistent_timestamps.mp4",
+      "description": "Irregular sample intervals simulate inconsistent timestamp progression.",
+      "fps_written": 30.322,
+      "frame_count": 470,
+      "duration_seconds_approx": 15.500296814194314,
+      "parameters": {
+        "timestamp_anomaly_events": [
+          {
+            "source_index": 51,
+            "event": "duplicate"
+          },
+          {
+            "source_index": 65,
+            "event": "gap"
+          },
+          {
+            "source_index": 102,
+            "event": "duplicate"
+          },
+          {
+            "source_index": 130,
+            "event": "gap"
+          },
+          {
+            "source_index": 153,
+            "event": "duplicate"
+          },
+          {
+            "source_index": 195,
+            "event": "gap"
+          },
+          {
+            "source_index": 204,
+            "event": "duplicate"
+          },
+          {
+            "source_index": 255,
+            "event": "duplicate"
+          },
+          {
+            "source_index": 260,
+            "event": "gap"
+          },
+          {
+            "source_index": 306,
+            "event": "duplicate"
+          },
+          {
+            "source_index": 325,
+            "event": "gap"
+          },
+          {
+            "source_index": 357,
+            "event": "duplicate"
+          },
+          {
+            "source_index": 390,
+            "event": "gap"
+          },
+          {
+            "source_index": 408,
+            "event": "duplicate"
+          },
+          {
+            "source_index": 455,
+            "event": "gap"
+          },
+          {
+            "source_index": 459,
+            "event": "duplicate"
+          }
+        ],
+        "note": "MP4 PTS remain CFR; anomaly is represented by frame cadence."
+      },
+      "visible_event_annotations": [
+        {
+          "output_frame_index": 51,
+          "label": "TIMESTAMP ANOMALY: duplicate"
+        },
+        {
+          "output_frame_index": 65,
+          "label": "TIMESTAMP ANOMALY: gap"
+        },
+        {
+          "output_frame_index": 102,
+          "label": "TIMESTAMP ANOMALY: duplicate"
+        },
+        {
+          "output_frame_index": 130,
+          "label": "TIMESTAMP ANOMALY: gap"
+        },
+        {
+          "output_frame_index": 153,
+          "label": "TIMESTAMP ANOMALY: duplicate"
+        },
+        {
+          "output_frame_index": 195,
+          "label": "TIMESTAMP ANOMALY: gap"
+        },
+        {
+          "output_frame_index": 204,
+          "label": "TIMESTAMP ANOMALY: duplicate"
+        },
+        {
+          "output_frame_index": 255,
+          "label": "TIMESTAMP ANOMALY: duplicate"
+        },
+        {
+          "output_frame_index": 260,
+          "label": "TIMESTAMP ANOMALY: gap"
+        },
+        {
+          "output_frame_index": 306,
+          "label": "TIMESTAMP ANOMALY: duplicate"
+        },
+        {
+          "output_frame_index": 325,
+          "label": "TIMESTAMP ANOMALY: gap"
+        },
+        {
+          "output_frame_index": 357,
+          "label": "TIMESTAMP ANOMALY: duplicate"
+        },
+        {
+          "output_frame_index": 390,
+          "label": "TIMESTAMP ANOMALY: gap"
+        },
+        {
+          "output_frame_index": 408,
+          "label": "TIMESTAMP ANOMALY: duplicate"
+        },
+        {
+          "output_frame_index": 455,
+          "label": "TIMESTAMP ANOMALY: gap"
+        },
+        {
+          "output_frame_index": 459,
+          "label": "TIMESTAMP ANOMALY: duplicate"
+        }
+      ],
+      "annotation_note": "Case title is burned into every frame; event labels appear near injected locations."
+    },
+    {
+      "case": 11,
+      "name": "different_recording_boundaries",
+      "file": "11_different_recording_boundaries.mp4",
+      "description": "Camera B begins later and ends earlier than Camera A.",
+      "fps_written": 30.322,
+      "frame_count": 385,
+      "duration_seconds_approx": 12.697051645669811,
+      "parameters": {
+        "start_trim_frames": 38,
+        "end_trim_frames": 38
+      },
+      "visible_event_annotations": [
+        {
+          "output_frame_index": 0,
+          "label": "RECORDING START TRIMMED: 38 frames"
+        },
+        {
+          "output_frame_index": 384,
+          "label": "RECORDING END TRIMMED: 38 frames"
+        }
+      ],
+      "annotation_note": "Case title is burned into every frame; event labels appear near injected locations."
+    },
+    {
+      "case": 12,
+      "name": "random_file_cut",
+      "file": "12_random_file_cut.mp4",
+      "description": "Camera B file contains a randomly selected contiguous portion.",
+      "fps_written": 30.322,
+      "frame_count": 344,
+      "duration_seconds_approx": 11.344898093793285,
+      "parameters": {
+        "source_start_frame": 4,
+        "source_end_frame_exclusive": 348
+      },
+      "visible_event_annotations": [
+        {
+          "output_frame_index": 0,
+          "label": "RANDOM CUT START: source frame 4"
+        },
+        {
+          "output_frame_index": 343,
+          "label": "RANDOM CUT END: source frame 348"
+        }
+      ],
+      "annotation_note": "Case title is burned into every frame; event labels appear near injected locations."
+    },
+    {
+      "case": 13,
+      "name": "different_segment_lengths",
+      "file": "13_different_segment_lengths.mp4",
+      "description": "Camera B is represented as unequal recording segments joined together.",
+      "fps_written": 30.322,
+      "frame_count": 461,
+      "duration_seconds_approx": 15.203482619879956,
+      "parameters": {
+        "segment_lengths_frames": [
+          92,
+          276,
+          93
+        ]
+      },
+      "visible_event_annotations": [
+        {
+          "output_frame_index": 92,
+          "label": "SEGMENT BOUNDARY: segment 1 ends"
+        },
+        {
+          "output_frame_index": 368,
+          "label": "SEGMENT BOUNDARY: segment 2 ends"
+        }
+      ],
+      "annotation_note": "Case title is burned into every frame; event labels appear near injected locations."
+    },
+    {
+      "case": 14,
+      "name": "missing_segment",
+      "file": "14_missing_segment.mp4",
+      "description": "A continuous middle interval is absent from Camera B.",
+      "fps_written": 30.322,
+      "frame_count": 415,
+      "duration_seconds_approx": 13.686432293384343,
+      "parameters": {
+        "missing_source_interval": [
+          153,
+          199
+        ],
+        "removed_frames": 46
+      },
+      "visible_event_annotations": [
+        {
+          "output_frame_index": 153,
+          "label": "MISSING SEGMENT START"
+        },
+        {
+          "output_frame_index": 152,
+          "label": "GAP: source frames 153-198 absent"
+        }
+      ],
+      "annotation_note": "Case title is burned into every frame; event labels appear near injected locations."
+    },
+    {
+      "case": 15,
+      "name": "overlapping_segments",
+      "file": "15_overlapping_segments.mp4",
+      "description": "A section of footage is repeated to simulate overlapping files.",
+      "fps_written": 30.322,
+      "frame_count": 507,
+      "duration_seconds_approx": 16.72053294637557,
+      "parameters": {
+        "repeated_source_interval": [
+          153,
+          199
+        ]
+      },
+      "visible_event_annotations": [
+        {
+          "output_frame_index": 153,
+          "label": "OVERLAP START: source interval 153-198 repeats"
+        },
+        {
+          "output_frame_index": 199,
+          "label": "OVERLAPPING FOOTAGE REPEATED HERE"
+        }
+      ],
+      "annotation_note": "Case title is burned into every frame; event labels appear near injected locations."
+    },
+    {
+      "case": 16,
+      "name": "recording_interruption",
+      "file": "16_recording_interruption.mp4",
+      "description": "Camera B stops recording temporarily and resumes after missing footage.",
+      "fps_written": 30.322,
+      "frame_count": 423,
+      "duration_seconds_approx": 13.950267132774883,
+      "parameters": {
+        "interruption_source_interval": [
+          230,
+          268
+        ]
+      },
+      "visible_event_annotations": [
+        {
+          "output_frame_index": 230,
+          "label": "RECORDING INTERRUPTION START"
+        },
+        {
+          "output_frame_index": 229,
+          "label": "GAP: source frames 230-267 absent"
+        }
+      ],
+      "annotation_note": "Case title is burned into every frame; event labels appear near injected locations."
+    },
+    {
+      "case": 17,
+      "name": "unequal_clip_length",
+      "file": "17_unequal_clip_length.mp4",
+      "description": "Camera B recording is shorter than the reference recording.",
+      "fps_written": 30.322,
+      "frame_count": 299,
+      "duration_seconds_approx": 9.86082712222149,
+      "parameters": {
+        "camera_b_frame_count": 299,
+        "source_frame_count": 461
+      },
+      "visible_event_annotations": [
+        {
+          "output_frame_index": 298,
+          "label": "CAMERA B RECORDING ENDS EARLY"
+        }
+      ],
+      "annotation_note": "Case title is burned into every frame; event labels appear near injected locations."
+    },
+    {
+      "case": 18,
+      "name": "resolution_difference",
+      "file": "18_resolution_difference.mp4",
+      "description": "Camera B is encoded at half the source width and height.",
+      "fps_written": 30.322,
+      "frame_count": 461,
+      "duration_seconds_approx": 15.203482619879956,
+      "parameters": {
+        "source_resolution": [
+          832,
+          464
+        ],
+        "output_resolution": [
+          416,
+          232
+        ]
+      },
+      "visible_event_annotations": [
+        {
+          "output_frame_index": 0,
+          "label": "RESOLUTION CHANGED: [832, 464] -> [416, 232]"
+        }
+      ],
+      "annotation_note": "Case title is burned into every frame; event labels appear near injected locations."
+    },
+    {
+      "case": 19,
+      "name": "image_degradation",
+      "file": "19_image_degradation.mp4",
+      "description": "Camera B has blur, reduced contrast, and image noise.",
+      "fps_written": 30.322,
+      "frame_count": 461,
+      "duration_seconds_approx": 15.203482619879956,
+      "parameters": {
+        "effects": [
+          "gaussian_blur",
+          "contrast_reduction",
+          "gaussian_noise"
+        ]
+      },
+      "visible_event_annotations": [
+        {
+          "output_frame_index": 0,
+          "label": "IMAGE DEGRADED: blur + lower contrast + noise"
+        }
+      ],
+      "annotation_note": "Case title is burned into every frame; event labels appear near injected locations."
+    },
+    {
+      "case": 20,
+      "name": "black_and_frozen_frames",
+      "file": "20_black_and_frozen_frames.mp4",
+      "description": "Camera B contains a black interval and a frozen-frame interval.",
+      "fps_written": 30.322,
+      "frame_count": 461,
+      "duration_seconds_approx": 15.203482619879956,
+      "parameters": {
+        "black_interval": [
+          115,
+          145
+        ],
+        "frozen_interval": [
+          230,
+          260
+        ]
+      },
+      "visible_event_annotations": [
+        {
+          "output_frame_index": 115,
+          "label": "BLACK FRAMES BEGIN"
+        },
+        {
+          "output_frame_index": 144,
+          "label": "BLACK FRAME INTERVAL ENDS"
+        },
+        {
+          "output_frame_index": 230,
+          "label": "FROZEN FRAME BEGINS"
+        },
+        {
+          "output_frame_index": 259,
+          "label": "FROZEN FRAME INTERVAL ENDS"
+        }
+      ],
+      "annotation_note": "Case title is burned into every frame; event labels appear near injected locations."
+    },
+    {
+      "case": 21,
+      "name": "corrupt_incomplete_recording",
+      "file": "21_corrupt_incomplete_recording.mp4",
+      "description": "Playable file with a visibly corrupted interval and early recording cut.",
+      "fps_written": 30.322,
+      "frame_count": 391,
+      "duration_seconds_approx": 12.894927775212718,
+      "parameters": {
+        "corrupted_visual_interval": [
+          130,
+          162
+        ],
+        "retained_source_fraction": 0.85,
+        "note": "Container remains playable; this is not a deliberately broken MP4 bitstream."
+      },
+      "visible_event_annotations": [
+        {
+          "output_frame_index": 130,
+          "label": "CORRUPTED IMAGE BLOCKS BEGIN"
+        },
+        {
+          "output_frame_index": 161,
+          "label": "CORRUPTED IMAGE BLOCKS END"
+        },
+        {
+          "output_frame_index": 390,
+          "label": "INCOMPLETE RECORDING: FILE CUT EARLY"
+        }
+      ],
+      "annotation_note": "Case title is burned into every frame; event labels appear near injected locations."
+    },
+    {
+      "case": 22,
+      "name": "long_duration_test",
+      "file": "22_long_duration_test.mp4",
+      "description": "Extended Camera B recording with small cumulative clock-rate mismatch.",
+      "fps_written": 30.322,
+      "frame_count": 3638,
+      "duration_seconds_approx": 119.97889321284876,
+      "parameters": {
+        "target_duration_seconds": 119.97889321284876,
+        "drift_ppm": 10000,
+        "repeat_count": 8,
+        "note": "Synthetic long-duration sequence; frame resampling simulates drift."
+      },
+      "visible_event_annotations": [
+        {
+          "output_frame_index": 0,
+          "label": "LONG TEST: 10000 ppm drift injected"
+        },
+        {
+          "output_frame_index": 3637,
+          "label": "LONG-DURATION DRIFT: END OF RECORDING"
+        }
+      ],
+      "annotation_note": "Case title is burned into every frame; event labels appear near injected locations."
+    }
+  ]
+}

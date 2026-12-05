@@ -1,0 +1,37 @@
+{
+    "camera_a_start_utc": "2026-12-01T10:00:00Z",
+    "camera_b_offset_seconds": {
+        "01_fixed_timing_offset.mp4": 0.3957522590858123,
+        "02_random_start_time_difference.mp4": 0.6925664534001715,
+        "03_clock_drift.mp4": 0.0,
+        "04_frame_rate_variation.mp4": 0.0,
+        "05_dropped_frames.mp4": 0.0,
+        "06_duplicated_frames.mp4": 0.0,
+        "07_out_of_order_frames.mp4": 0.0,
+        "08_missing_timestamp.mp4": 0.0,
+        "09_timestamp_reset.mp4": 0.0,
+        "10_inconsistent_timestamps.mp4": 0.0,
+        "11_different_recording_boundaries.mp4": 1.2532154871050722,
+        "12_random_file_cut.mp4": 0.13191741969527077,
+        "13_different_segment_lengths.mp4": 0.0,
+        "14_missing_segment.mp4": 0.0,
+        "15_overlapping_segments.mp4": 0.0,
+        "16_recording_interruption.mp4": 0.0,
+        "17_unequal_clip_length.mp4": 0.0,
+        "18_resolution_difference.mp4": 0.0,
+        "19_image_degradation.mp4": 0.0,
+        "20_black_and_frozen_frames.mp4": 0.0,
+        "21_corrupt_incomplete_recording.mp4": 0.0,
+        "22_long_duration_test.mp4": 0.0
+    },
+    "_source": "Derived from the uploaded Camera B edge-case ground-truth metadata.",
+    "_notes": {
+        "positive_offset": "Camera B starts later than Camera A.",
+        "negative_offset": "Camera B starts earlier than Camera A.",
+        "cases_1_2": "Exact nominal_offset_seconds values from ground_truth.",
+        "case_11": "Calculated as 38 trimmed starting frames / 30.322 FPS.",
+        "case_12": "Calculated as source start frame 4 / 30.322 FPS.",
+        "zero_offsets": "Ground-truth description indicates the case changes frames, cadence, image quality, or recording end/middle, but does not specify a later start.",
+        "important_limitation": "These are start offsets only. The manifest cannot represent per-frame clock drift, internal gaps, duplicated/reordered frames, timestamp resets, or nonuniform capture-time mappings. The current PTS script will not correctly reconstruct those effects from start offsets alone."
+    }
+}
