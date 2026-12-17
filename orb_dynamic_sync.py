@@ -57,6 +57,11 @@ MIN_PATH_SPAN_SECONDS = 1.0
 MAX_GAP_MULTIPLIER = 3.0
 OUTPUT_FOURCC = "mp4v"
 
+# A result is ALIGNED only when visual correspondence is strong and covers
+# enough of both timelines. Otherwise pairs and the rendered alignment are
+# withheld and the result is reported as LOW_CONFIDENCE.
+MIN_ALIGNMENT_CONFIDENCE = 0.20
+
 
 def video_info(path: Path) -> dict:
     cap = cv2.VideoCapture(str(path))
@@ -174,7 +179,7 @@ def local_sequence_alignment(sim: np.ndarray):
     permits arbitrary leading/trailing cuts.
     """
     positive = sim[sim > 0]
-    if positive.size < MIN_PATH_POINTS:
+    if positive.size < MIN_PATH_POINTS:                                                                                             
         return [], 0.0
     scale = float(np.percentile(positive, 90))
     if scale <= 1e-12:
@@ -353,33 +358,63 @@ def process_case(path_a: Path, path_b: Path, info_a: dict):
     path, dp_score = local_sequence_alignment(sim)
     segments = split_path(path, times_a, times_b)
     if not segments:
-        return {"case": path_b.name, "status": "FAILED_NO_RELIABLE_SEQUENCE",
-                "sample_rate_hz": rate, "matched_pairs": len(path), "segments": 0}
+        return {"case": path_b.name, "status": "LOW_CONFIDENCE",
+                "sample_rate_hz": rate, "sampled_a": len(times_a),
+                "sampled_b": len(times_b), "matched_pairs": 0,
+                "segments": 0, "confidence": 0.0,
+                "confidence_threshold": MIN_ALIGNMENT_CONFIDENCE,
+                "segment_details": [], "output_video": "", "output_frames": 0}
 
     rows = []
+    inlier_ratios = []
     for number, seg in enumerate(segments, 1):
         xa, yb = mapping_from_segment(seg, times_a, times_b)
         slope, intercept, inliers = robust_linear_fit(xa, yb)
         offset_start = float(xa[0] - yb[0])
         offset_end = float(xa[-1] - yb[-1])
         drift_ppm = float((slope - 1.0) * 1_000_000)
+        inlier_ratios.append(float(inliers.sum()) / max(1, len(inliers)))
         rows.append({"segment": number, "start_a_s": float(xa[0]), "end_a_s": float(xa[-1]),
                      "start_b_s": float(yb[0]), "end_b_s": float(yb[-1]),
                      "offset_start_a_minus_b_s": offset_start,
                      "offset_end_a_minus_b_s": offset_end,
                      "b_time_per_a_time_slope": slope, "drift_ppm_estimate": drift_ppm,
                      "fit_inliers": int(inliers.sum()), "correspondences": len(seg)})
-    out_path = OUTPUT_DIR / f"{path_b.stem}_dynamic_orb_split.mp4"
-    written = render_segments(path_a, path_b, info_a, info_b, segments, times_a, times_b, out_path)
     all_pairs = sum(len(s) for s in segments)
     first, last = segments[0][0], segments[-1][-1]
     mean_score = float(np.mean([p[2] for s in segments for p in s]))
+    coverage = all_pairs / max(1, min(len(times_a), len(times_b)))
+    median_inlier_ratio = float(np.median(inlier_ratios)) if inlier_ratios else 0.0
+    confidence = float(mean_score * coverage * median_inlier_ratio)
+
+    if confidence < MIN_ALIGNMENT_CONFIDENCE:
+        return {
+            "case": path_b.name,
+            "status": "LOW_CONFIDENCE",
+            "sample_rate_hz": rate,
+            "sampled_a": len(times_a),
+            "sampled_b": len(times_b),
+            "matched_pairs": 0,
+            "segments": 0,
+            "first_offset_a_minus_b_s": 0.0,
+            "last_offset_a_minus_b_s": 0.0,
+            "mean_pair_score": mean_score,
+            "dp_alignment_score": float(dp_score),
+            "confidence": confidence,
+            "segment_details": [],
+            "output_video": "",
+            "output_frames": 0,
+        }
+
+    out_path = OUTPUT_DIR / f"{path_b.stem}_dynamic_orb_split.mp4"
+    written = render_segments(path_a, path_b, info_a, info_b, segments, times_a, times_b, out_path)
     return {"case": path_b.name, "status": "ALIGNED", "sample_rate_hz": rate,
             "sampled_a": len(times_a), "sampled_b": len(times_b),
             "matched_pairs": all_pairs, "segments": len(segments),
             "first_offset_a_minus_b_s": float(times_a[first[0]] - times_b[first[1]]),
             "last_offset_a_minus_b_s": float(times_a[last[0]] - times_b[last[1]]),
             "mean_pair_score": mean_score, "dp_alignment_score": float(dp_score),
+            "confidence": confidence,
             "segment_details": rows, "output_video": str(out_path), "output_frames": written}
 
 
@@ -406,6 +441,8 @@ def main():
             print(f"ERROR: {exc}")
         results.append(result)
         print(f"Result: {result['status']} | matches={result.get('matched_pairs', 0)} | segments={result.get('segments', 0)}")
+        if "confidence" in result:
+            print(f"  Confidence={result['confidence']:.4f} | threshold={MIN_ALIGNMENT_CONFIDENCE:.4f}")
         for detail in result.get("segment_details", []):
             print("  Segment {segment}: A {start_a_s:.2f}-{end_a_s:.2f}s | "
                   "B {start_b_s:.2f}-{end_b_s:.2f}s | drift {drift_ppm_estimate:+.1f} ppm".format(**detail))
@@ -414,11 +451,13 @@ def main():
         fields = ["case", "status", "sample_rate_hz", "sampled_a", "sampled_b",
                   "matched_pairs", "segments", "first_offset_a_minus_b_s",
                   "last_offset_a_minus_b_s", "mean_pair_score", "dp_alignment_score",
-                  "output_video", "output_frames", "error"]
+                  "confidence", "confidence_threshold", "output_video", "output_frames", "error"]
         w = csv.DictWriter(f, fieldnames=fields)
         w.writeheader()
         for r in results:
-            w.writerow({k: r.get(k, "") for k in fields})
+            row = {k: r.get(k, "") for k in fields}
+            row["confidence_threshold"] = MIN_ALIGNMENT_CONFIDENCE
+            w.writerow(row)
     details_path = OUTPUT_DIR / "orb_dynamic_segment_details.csv"
     with details_path.open("w", newline="", encoding="utf-8") as f:
         fields = ["case", "segment", "start_a_s", "end_a_s", "start_b_s", "end_b_s",

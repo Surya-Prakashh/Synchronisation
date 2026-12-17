@@ -37,9 +37,9 @@ import shutil
 
 # --------------------------- CONFIGURATION ---------------------------
 
-INPUT_VIDEO = Path("flipped_video.mp4")
+INPUT_VIDEO = Path("tennis_perspective_transformed.mp4")
 OUTPUT_DIR = Path("edge_case_videos")
-SEED = 42
+SEED = 32
 
 OFFSET_FRAMES = 12
 DRIFT_PPM = 10000

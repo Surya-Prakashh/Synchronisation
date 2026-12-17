@@ -1,5 +1,5 @@
 {
-  "input_camera_b": "flipped_video.mp4",
+  "input_camera_b": "tennis_perspective_transformed.mp4",
   "camera_a_modified": false,
   "description": "22 edge-case MP4 videos generated exclusively from Camera B.",
   "scenario_count": 22,
@@ -30,17 +30,17 @@
       "file": "02_random_start_time_difference.mp4",
       "description": "Camera B has a randomly selected start-time trim.",
       "fps_written": 30.322,
-      "frame_count": 440,
-      "duration_seconds_approx": 14.510916166479785,
+      "frame_count": 458,
+      "duration_seconds_approx": 15.104544555108502,
       "parameters": {
-        "random_seed": 42,
-        "removed_initial_frames": 21,
-        "nominal_offset_seconds": 0.6925664534001715
+        "random_seed": 32,
+        "removed_initial_frames": 3,
+        "nominal_offset_seconds": 0.09893806477145307
       },
       "visible_event_annotations": [
         {
           "output_frame_index": 0,
-          "label": "RANDOM START OFFSET: 21 frames removed"
+          "label": "RANDOM START OFFSET: 3 frames removed"
         }
       ],
       "annotation_note": "Case title is burned into every frame; event labels appear near injected locations."
@@ -339,20 +339,20 @@
       "parameters": {
         "dropped_source_frame_indices": [
           12,
-          44,
-          52,
-          57,
-          71,
-          114,
-          125,
-          140,
-          216,
-          279,
-          302,
-          346,
-          377,
-          379,
-          456
+          19,
+          51,
+          74,
+          109,
+          121,
+          155,
+          166,
+          169,
+          254,
+          260,
+          357,
+          368,
+          431,
+          460
         ]
       },
       "visible_event_annotations": [
@@ -361,60 +361,60 @@
           "label": "DROPPED SOURCE FRAME: #12"
         },
         {
-          "output_frame_index": 42,
-          "label": "DROPPED SOURCE FRAME: #44"
+          "output_frame_index": 17,
+          "label": "DROPPED SOURCE FRAME: #19"
         },
         {
-          "output_frame_index": 49,
-          "label": "DROPPED SOURCE FRAME: #52"
+          "output_frame_index": 48,
+          "label": "DROPPED SOURCE FRAME: #51"
         },
         {
-          "output_frame_index": 53,
-          "label": "DROPPED SOURCE FRAME: #57"
+          "output_frame_index": 70,
+          "label": "DROPPED SOURCE FRAME: #74"
         },
         {
-          "output_frame_index": 66,
-          "label": "DROPPED SOURCE FRAME: #71"
+          "output_frame_index": 104,
+          "label": "DROPPED SOURCE FRAME: #109"
         },
         {
-          "output_frame_index": 108,
-          "label": "DROPPED SOURCE FRAME: #114"
+          "output_frame_index": 115,
+          "label": "DROPPED SOURCE FRAME: #121"
         },
         {
-          "output_frame_index": 118,
-          "label": "DROPPED SOURCE FRAME: #125"
+          "output_frame_index": 148,
+          "label": "DROPPED SOURCE FRAME: #155"
         },
         {
-          "output_frame_index": 132,
-          "label": "DROPPED SOURCE FRAME: #140"
+          "output_frame_index": 158,
+          "label": "DROPPED SOURCE FRAME: #166"
         },
         {
-          "output_frame_index": 207,
-          "label": "DROPPED SOURCE FRAME: #216"
+          "output_frame_index": 160,
+          "label": "DROPPED SOURCE FRAME: #169"
         },
         {
-          "output_frame_index": 269,
-          "label": "DROPPED SOURCE FRAME: #279"
+          "output_frame_index": 244,
+          "label": "DROPPED SOURCE FRAME: #254"
         },
         {
-          "output_frame_index": 291,
-          "label": "DROPPED SOURCE FRAME: #302"
+          "output_frame_index": 249,
+          "label": "DROPPED SOURCE FRAME: #260"
         },
         {
-          "output_frame_index": 334,
-          "label": "DROPPED SOURCE FRAME: #346"
+          "output_frame_index": 345,
+          "label": "DROPPED SOURCE FRAME: #357"
         },
         {
-          "output_frame_index": 364,
-          "label": "DROPPED SOURCE FRAME: #377"
+          "output_frame_index": 355,
+          "label": "DROPPED SOURCE FRAME: #368"
         },
         {
-          "output_frame_index": 365,
-          "label": "DROPPED SOURCE FRAME: #379"
+          "output_frame_index": 417,
+          "label": "DROPPED SOURCE FRAME: #431"
         },
         {
-          "output_frame_index": 441,
-          "label": "DROPPED SOURCE FRAME: #456"
+          "output_frame_index": 445,
+          "label": "DROPPED SOURCE FRAME: #460"
         }
       ],
       "annotation_note": "Case title is burned into every frame; event labels appear near injected locations."
@@ -788,20 +788,20 @@
       "file": "12_random_file_cut.mp4",
       "description": "Camera B file contains a randomly selected contiguous portion.",
       "fps_written": 30.322,
-      "frame_count": 344,
-      "duration_seconds_approx": 11.344898093793285,
+      "frame_count": 404,
+      "duration_seconds_approx": 13.323659389222348,
       "parameters": {
-        "source_start_frame": 4,
-        "source_end_frame_exclusive": 348
+        "source_start_frame": 7,
+        "source_end_frame_exclusive": 411
       },
       "visible_event_annotations": [
         {
           "output_frame_index": 0,
-          "label": "RANDOM CUT START: source frame 4"
+          "label": "RANDOM CUT START: source frame 7"
         },
         {
-          "output_frame_index": 343,
-          "label": "RANDOM CUT END: source frame 348"
+          "output_frame_index": 403,
+          "label": "RANDOM CUT END: source frame 411"
         }
       ],
       "annotation_note": "Case title is burned into every frame; event labels appear near injected locations."

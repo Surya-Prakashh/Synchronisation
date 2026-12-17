@@ -31,3 +31,11 @@ PASS: B earlier -> negative offset (-400 ms)
 ```
 
 Keep the original five scripts as backups. Replace them with these corrected versions, then rerun all 22 test videos. The sign fix corrects the convention; it does not guarantee each algorithm will estimate the correct magnitude or solve drift/discontinuities.
+
+## Dynamic ORB confidence gate
+
+Dynamic ORB only reports `ALIGNED` when its visual correspondence confidence
+is at least `0.20`. The confidence combines pair quality, overlap coverage,
+and robust-fit inlier ratio. Below the threshold, it reports
+`LOW_CONFIDENCE`, omits frame pairs and segment details, and does not render
+an aligned output.
