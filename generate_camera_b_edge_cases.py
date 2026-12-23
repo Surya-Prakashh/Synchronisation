@@ -42,7 +42,7 @@ OUTPUT_DIR = Path("edge_case_videos")
 SEED = 32
 
 OFFSET_FRAMES = 12
-DRIFT_PPM = 10000
+DRIFT_PPM = 100000
 LONG_TEST_SECONDS = 120
 
 random.seed(SEED)

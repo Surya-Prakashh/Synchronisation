@@ -54,14 +54,14 @@
       "frame_count": 461,
       "duration_seconds_approx": 15.203482619879956,
       "parameters": {
-        "drift_ppm": 10000,
-        "clock_rate_factor": 1.01,
+        "drift_ppm": 100000,
+        "clock_rate_factor": 1.1,
         "note": "Simulated by frame resampling; output MP4 is CFR."
       },
       "visible_event_annotations": [
         {
           "output_frame_index": 0,
-          "label": "CLOCK DRIFT INJECTED: 10000 ppm"
+          "label": "CLOCK DRIFT INJECTED: 100000 ppm"
         },
         {
           "output_frame_index": 460,
@@ -1061,14 +1061,14 @@
       "duration_seconds_approx": 119.97889321284876,
       "parameters": {
         "target_duration_seconds": 119.97889321284876,
-        "drift_ppm": 10000,
+        "drift_ppm": 100000,
         "repeat_count": 8,
         "note": "Synthetic long-duration sequence; frame resampling simulates drift."
       },
       "visible_event_annotations": [
         {
           "output_frame_index": 0,
-          "label": "LONG TEST: 10000 ppm drift injected"
+          "label": "LONG TEST: 100000 ppm drift injected"
         },
         {
           "output_frame_index": 3637,

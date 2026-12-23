@@ -285,10 +285,12 @@ def mapping_from_segment(segment, times_a, times_b):
 
 
 def render_segments(path_a, path_b, info_a, info_b, segments, times_a, times_b, out_path):
-    """Render using forward-only decoding (avoids expensive per-frame seeking)."""
+    """Render the full Camera A timeline, pairing B only across ORB matches."""
     cap_a = cv2.VideoCapture(str(path_a))
     cap_b = cv2.VideoCapture(str(path_b))
     fps_out = info_a["fps"]
+    frame_dir = OUTPUT_DIR / "frames" / out_path.stem
+    frame_dir.mkdir(parents=True, exist_ok=True)
     writer = cv2.VideoWriter(str(out_path), cv2.VideoWriter_fourcc(*OUTPUT_FOURCC),
                              fps_out, (ANALYSIS_WIDTH * 2, ANALYSIS_HEIGHT))
     if not writer.isOpened():
@@ -300,47 +302,96 @@ def render_segments(path_a, path_b, info_a, info_b, segments, times_a, times_b, 
         ok, frame = cap.read()
         return (frame if ok else None), int(target)
 
+    # Build A-time correspondence curves, one for each independently aligned
+    # segment. Outside their measured span the output deliberately contains A only.
+    curves = []
     for seg in segments:
         xa, yb = mapping_from_segment(seg, times_a, times_b)
-        if len(xa) < 2 or xa[-1] <= xa[0]:
-            continue
-        out_times = np.arange(xa[0], xa[-1], 1.0 / fps_out)
-        current_a = current_b = -1
-        frame_a = frame_b = None
-        for ta in out_times:
-            tb = float(np.interp(ta, xa, yb))
-            ia = int(np.clip(round(ta * info_a["fps"]), 0, info_a["frames"] - 1))
-            ib = int(np.clip(round(tb * info_b["fps"]), 0, info_b["frames"] - 1))
-            if ia < current_a or ib < current_b:
-                # A new segment may start after a discontinuity; reset only then.
-                frame_a, current_a = seek_to(cap_a, ia)
-                frame_b, current_b = seek_to(cap_b, ib)
+        if len(xa) >= 2 and xa[-1] > xa[0]:
+            curves.append((xa, yb))
+
+    current_a = current_b = -1
+    frame_a = frame_b = None
+    total_frames = int(np.ceil(info_a["duration"] * fps_out))
+    for out_i in range(total_frames):
+        ta = out_i / fps_out
+        ia = min(out_i, info_a["frames"] - 1)
+        if ia != current_a:
+            if ia == current_a + 1:
+                oka, frame_a = cap_a.read()
             else:
-                while current_a < ia:
-                    oka, nxt = cap_a.read()
-                    if not oka:
-                        frame_a = None
-                        break
-                    frame_a = nxt
-                    current_a += 1
-                while current_b < ib:
-                    okb, nxt = cap_b.read()
-                    if not okb:
-                        frame_b = None
-                        break
-                    frame_b = nxt
-                    current_b += 1
-            if frame_a is None or frame_b is None:
-                continue
-            ga, gb = prep(frame_a), prep(frame_b)
-            va, vb = cv2.cvtColor(ga, cv2.COLOR_GRAY2BGR), cv2.cvtColor(gb, cv2.COLOR_GRAY2BGR)
-            cv2.putText(va, f"A {ta:.2f}s", (8, 22), cv2.FONT_HERSHEY_SIMPLEX, .55, (0,255,0), 2)
-            cv2.putText(vb, f"B {tb:.2f}s", (8, 22), cv2.FONT_HERSHEY_SIMPLEX, .55, (255,180,0), 2)
-            writer.write(np.hstack((va, vb)))
-            total += 1
+                frame_a, _ = seek_to(cap_a, ia)
+                oka = frame_a is not None
+            current_a = ia if oka else -1
+        if frame_a is None:
+            continue
+
+        match_curve = next(((xa, yb) for xa, yb in curves
+                            if xa[0] <= ta <= xa[-1]), None)
+        va = cv2.cvtColor(prep(frame_a), cv2.COLOR_GRAY2BGR)
+        cv2.putText(va, f"Camera A ground truth {ta:.2f}s", (8, 22),
+                    cv2.FONT_HERSHEY_SIMPLEX, .48, (0, 255, 0), 1, cv2.LINE_AA)
+        if match_curve is not None:
+            xa, yb = match_curve
+            tb = float(np.interp(ta, xa, yb))
+            ib = int(np.clip(round(tb * info_b["fps"]), 0, info_b["frames"] - 1))
+            if ib != current_b:
+                if ib == current_b + 1:
+                    okb, frame_b = cap_b.read()
+                else:
+                    frame_b, _ = seek_to(cap_b, ib)
+                    okb = frame_b is not None
+                current_b = ib if okb else -1
+            if frame_b is not None:
+                vb = cv2.cvtColor(prep(frame_b), cv2.COLOR_GRAY2BGR)
+                cv2.putText(vb, f"Camera B matched {tb:.2f}s", (8, 22),
+                            cv2.FONT_HERSHEY_SIMPLEX, .48, (255, 180, 0), 1, cv2.LINE_AA)
+                canvas = np.hstack((va, vb))
+                state = "SYNCED | Camera A + Camera B"
+            else:
+                canvas = np.hstack((va, np.zeros_like(va)))
+                state = "NON-SYNCED | Camera A ground truth"
+        else:
+            canvas = np.hstack((va, np.zeros_like(va)))
+            state = "NON-SYNCED | Camera A ground truth"
+        cv2.rectangle(canvas, (0, 0), (canvas.shape[1], 34), (0, 0, 0), -1)
+        cv2.putText(canvas, state, (8, 23), cv2.FONT_HERSHEY_SIMPLEX,
+                    .55, (255, 255, 255), 1, cv2.LINE_AA)
+        writer.write(canvas)
+        cv2.imwrite(str(frame_dir / f"frame_{out_i:06d}.png"), canvas)
+        total += 1
     writer.release()
     cap_a.release()
     cap_b.release()
+    return total
+
+
+def render_camera_a_only(path_a, info_a, out_path):
+    """Write the ground-truth Camera A view when ORB finds no reliable match."""
+    cap_a = cv2.VideoCapture(str(path_a))
+    writer = cv2.VideoWriter(str(out_path), cv2.VideoWriter_fourcc(*OUTPUT_FOURCC),
+                             info_a["fps"], (ANALYSIS_WIDTH * 2, ANALYSIS_HEIGHT))
+    if not cap_a.isOpened() or not writer.isOpened():
+        cap_a.release()
+        writer.release()
+        raise RuntimeError(f"Cannot create Camera A ground-truth video: {out_path}")
+    frame_dir = OUTPUT_DIR / "frames" / out_path.stem
+    frame_dir.mkdir(parents=True, exist_ok=True)
+    total = 0
+    for index in range(info_a["frames"]):
+        ok, frame = cap_a.read()
+        if not ok:
+            break
+        view = cv2.cvtColor(prep(frame), cv2.COLOR_GRAY2BGR)
+        canvas = np.hstack((view, np.zeros_like(view)))
+        cv2.rectangle(canvas, (0, 0), (canvas.shape[1], 34), (0, 0, 0), -1)
+        cv2.putText(canvas, "LOW CONFIDENCE | Camera A ground truth", (8, 23),
+                    cv2.FONT_HERSHEY_SIMPLEX, .55, (255, 255, 255), 1, cv2.LINE_AA)
+        writer.write(canvas)
+        cv2.imwrite(str(frame_dir / f"frame_{index:06d}.png"), canvas)
+        total += 1
+    cap_a.release()
+    writer.release()
     return total
 
 
@@ -358,12 +409,14 @@ def process_case(path_a: Path, path_b: Path, info_a: dict):
     path, dp_score = local_sequence_alignment(sim)
     segments = split_path(path, times_a, times_b)
     if not segments:
+        out_path = OUTPUT_DIR / f"{path_b.stem}_dynamic_orb_split.mp4"
+        written = render_camera_a_only(path_a, info_a, out_path)
         return {"case": path_b.name, "status": "LOW_CONFIDENCE",
                 "sample_rate_hz": rate, "sampled_a": len(times_a),
                 "sampled_b": len(times_b), "matched_pairs": 0,
                 "segments": 0, "confidence": 0.0,
                 "confidence_threshold": MIN_ALIGNMENT_CONFIDENCE,
-                "segment_details": [], "output_video": "", "output_frames": 0}
+                "segment_details": [], "output_video": str(out_path), "output_frames": written}
 
     rows = []
     inlier_ratios = []
@@ -388,6 +441,8 @@ def process_case(path_a: Path, path_b: Path, info_a: dict):
     confidence = float(mean_score * coverage * median_inlier_ratio)
 
     if confidence < MIN_ALIGNMENT_CONFIDENCE:
+        out_path = OUTPUT_DIR / f"{path_b.stem}_dynamic_orb_split.mp4"
+        written = render_camera_a_only(path_a, info_a, out_path)
         return {
             "case": path_b.name,
             "status": "LOW_CONFIDENCE",
@@ -402,8 +457,8 @@ def process_case(path_a: Path, path_b: Path, info_a: dict):
             "dp_alignment_score": float(dp_score),
             "confidence": confidence,
             "segment_details": [],
-            "output_video": "",
-            "output_frames": 0,
+            "output_video": str(out_path),
+            "output_frames": written,
         }
 
     out_path = OUTPUT_DIR / f"{path_b.stem}_dynamic_orb_split.mp4"
